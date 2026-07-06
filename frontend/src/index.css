@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090d16;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1d2a45;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6366f1;
+}
+
+.leaflet-container {
+  background-color: #090d16 !important;
+}
+
+.dark-theme-map .leaflet-tile-container img {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
+.leaflet-bar {
+  border: 1px solid #1d2a45 !important;
+  box-shadow: none !important;
+}
+
+.leaflet-bar a {
+  background-color: #121b2d !important;
+  color: #f1f5f9 !important;
+  border-bottom: 1px solid #1d2a45 !important;
+}
+
+.leaflet-bar a:hover {
+  background-color: #6366f1 !important;
+  color: white !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #121b2d !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #1d2a45 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4) !important;
+}
+
+.leaflet-popup-tip {
+  background: #121b2d !important;
+  border: 1px solid #1d2a45 !important;
+}
+
+.glass-panel {
+  background: rgba(18, 27, 45, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(29, 42, 69, 0.5);
+}
+
+.glass-panel-glow {
+  background: rgba(18, 27, 45, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  box-shadow: 0 0 25px rgba(99, 102, 241, 0.1);
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(99, 102, 241, 0.55);
+  }
+}
+
+.pulse-glow-hover:hover {
+  animation: pulse-glow 2s infinite;
+}

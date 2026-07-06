@@ -1,0 +1,14 @@
+{
+  "include": [
+    "app",
+    "seed.py"
+  ],
+  "exclude": [
+    "**/__pycache__"
+  ],
+  "venvPath": "..",
+  "venv": "venv",
+  "extraPaths": [
+    "."
+  ]
+}
