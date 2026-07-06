@@ -3,6 +3,7 @@ import Dashboard from './pages/Dashboard'
 import ReportIssue from './pages/ReportIssue'
 import { BarChart3, FileEdit } from 'lucide-react'
 import { initializeMockStorage } from './utils/mockData'
+import { API_BASE_URL } from './config'
 
 export default function App() {
   const [currentView, setCurrentView] = useState('dashboard') 
@@ -14,7 +15,7 @@ export default function App() {
 
     const checkBackend = async () => {
       try {
-        const res = await fetch('/api/reports')
+        const res = await fetch(`${API_BASE_URL}/api/reports`)
         if (res.ok) {
           setIsDemoMode(false)
         } else {

@@ -18,6 +18,7 @@ import { Label } from '../components/ui/Label'
 import { Select } from '../components/ui/Select'
 import MapView from '../components/MapView'
 import { addMockReport } from '../utils/mockData'
+import { API_BASE_URL } from '../config'
 
 export default function ReportIssue({ isDemoMode }) {
   const [step, setStep] = useState(1)
@@ -128,7 +129,7 @@ export default function ReportIssue({ isDemoMode }) {
     }
 
     try {
-      const response = await fetch('/api/reports', {
+      const response = await fetch(`${API_BASE_URL}/api/reports`, {
         method: 'POST',
         body: formData
       })

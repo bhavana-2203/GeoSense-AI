@@ -3,6 +3,7 @@ import { Send, X, MessageSquare, Terminal, Cpu, ArrowRight } from 'lucide-react'
 import { Button } from './ui/Button'
 import { Input } from './ui/Input'
 import { getMockChatResponse } from '../utils/mockData'
+import { API_BASE_URL } from '../config'
 
 export default function ChatWidget({ isOpen, onClose, isDemoMode }) {
   const [messages, setMessages] = useState([
@@ -51,7 +52,7 @@ export default function ChatWidget({ isOpen, onClose, isDemoMode }) {
           content: m.content
         }))
 
-      const response = await fetch('/api/chat', {
+      const response = await fetch(`${API_BASE_URL}/api/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

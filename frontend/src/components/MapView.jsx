@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { MapContainer, TileLayer, Marker, Popup, useMap, useMapEvents } from 'react-leaflet'
 import L from 'leaflet'
+import { API_BASE_URL } from '../config'
 
 const createCustomMarker = (priority) => {
   let color = '#10b981' 
@@ -117,7 +118,7 @@ export default function MapView({
                   
                   {report.image_url && (
                     <img 
-                      src={report.image_url} 
+                      src={report.image_url.startsWith('http') || report.image_url.startsWith('blob:') ? report.image_url : `${API_BASE_URL}${report.image_url}`} 
                       alt={report.title} 
                       className="w-full h-24 object-cover rounded-lg border border-border mb-3"
                     />

@@ -14,6 +14,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../co
 import { Button } from '../components/ui/Button'
 import MapView from '../components/MapView'
 import ChatWidget from '../components/ChatWidget'
+import { API_BASE_URL } from '../config'
 import { 
   ResponsiveContainer, 
   AreaChart, 
@@ -65,10 +66,10 @@ export default function Dashboard({ isDemoMode }) {
 
     try {
       const [reportsRes, summaryRes, categoryRes, trendsRes] = await Promise.all([
-        fetch('/api/reports'),
-        fetch('/api/analytics/summary'),
-        fetch('/api/analytics/categories'),
-        fetch('/api/analytics/trends')
+        fetch(`${API_BASE_URL}/api/reports`),
+        fetch(`${API_BASE_URL}/api/analytics/summary`),
+        fetch(`${API_BASE_URL}/api/analytics/categories`),
+        fetch(`${API_BASE_URL}/api/analytics/trends`)
       ])
 
       if (reportsRes.ok) {
@@ -126,7 +127,7 @@ export default function Dashboard({ isDemoMode }) {
     }
 
     try {
-      const response = await fetch(`/api/reports/${reportId}/status`, {
+      const response = await fetch(`${API_BASE_URL}/api/reports/${reportId}/status`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: newStatus })
